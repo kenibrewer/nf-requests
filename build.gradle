@@ -21,3 +21,15 @@ nextflowPlugin {
         }
     }
 }
+
+dependencies {
+    // WireMock for HTTP mocking in tests
+    testImplementation 'org.wiremock:wiremock:3.3.1'
+}
+
+test {
+    // Allow reflection access to java.net.HttpURLConnection for PATCH method support
+    jvmArgs '--add-opens', 'java.base/java.net=ALL-UNNAMED'
+    jvmArgs '--add-opens', 'java.base/sun.net.www.protocol.http=ALL-UNNAMED'
+    jvmArgs '--add-opens', 'java.base/sun.net.www.protocol.https=ALL-UNNAMED'
+}
